@@ -89,9 +89,8 @@ export const AIMentorChatView: React.FC = () => {
             <BotMessageSquare className="w-5 h-5 text-[#F28C28]" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <span>🤖</span>
-              <span>Setu AI Career Counselor</span>
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              Setu AI Career Advisor
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Grounded in {profile.name}'s verified gaps for {targetRole.title}
@@ -99,8 +98,8 @@ export const AIMentorChatView: React.FC = () => {
           </div>
         </div>
 
-        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full hidden sm:inline">
-          Guardrailed • Educational
+        <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium hidden sm:inline">
+          Educational Guidance
         </span>
       </div>
 
@@ -122,7 +121,7 @@ export const AIMentorChatView: React.FC = () => {
                       : 'bg-orange-100 dark:bg-orange-950/40 text-[#F28C28]'
                   }`}
                 >
-                  {isUser ? <User className="w-3.5 h-3.5" /> : <span>🤖</span>}
+                  {isUser ? <User className="w-3.5 h-3.5" /> : <BotMessageSquare className="w-3.5 h-3.5 text-[#F28C28]" />}
                 </div>
 
                 <div

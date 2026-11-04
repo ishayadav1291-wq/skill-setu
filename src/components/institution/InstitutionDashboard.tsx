@@ -75,7 +75,7 @@ export const InstitutionDashboard: React.FC = () => {
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
               Live view of institutional student readiness, deficit skill heatmaps, curriculum alignment,
-              and verifiable post-training placement outcomes (Section 12).
+              and verifiable post-training placement outcomes.
             </p>
           </div>
 
@@ -465,7 +465,7 @@ export const InstitutionDashboard: React.FC = () => {
         <div className="pb-3 border-b border-slate-100">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#2E8B57] text-xs font-bold mb-1">
             <Award className="w-3.5 h-3.5" />
-            <span>Section 12: Outcome Tracking & Feedback Loop</span>
+            <span>Placement Outcomes & Feedback Loop</span>
           </div>
           <h3 className="font-extrabold text-base text-slate-900">
             Post-Pathway 6-Month Employment Outcomes

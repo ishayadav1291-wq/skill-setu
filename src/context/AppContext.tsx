@@ -9,6 +9,7 @@ import {
   INITIAL_INSTITUTIONAL_BATCHES,
   INITIAL_MENTOR_FEEDBACKS,
 } from '../services/storageService';
+import { CloudDatabaseService } from '../services/firebase';
 import {
   AssessmentRecord,
   CareerRole,
@@ -487,6 +488,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setProfile(loadedProfile);
       setAssessmentHistory(StorageService.loadAssessmentHistory(userKey));
       setDigilockerCertificates(StorageService.loadDigiLockerCertificates(userKey));
+
+      // Asynchronously fetch accurate server table user info if exists in cloud database
+      CloudDatabaseService.getUserProfile(userKey).then((cloudData) => {
+        if (cloudData && cloudData.name) {
+          setProfile((prev) => {
+            const merged = { ...prev, ...cloudData };
+            StorageService.saveProfile(userKey, merged as StudentProfile);
+            return merged as StudentProfile;
+          });
+        }
+      }).catch(() => {});
 
       const target = loadedProfile.targetRoleId || 'maintenance_technician';
       setPathway(buildLearningPathway(target, loadedProfile.skills, loadedProfile.weeklyHours));

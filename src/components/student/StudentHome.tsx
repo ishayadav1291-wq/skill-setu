@@ -15,6 +15,7 @@ import {
   Star,
   X,
   Lock,
+  GraduationCap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CircularProgress } from '../ui/CircularProgress';
@@ -30,6 +31,7 @@ export const StudentHome: React.FC = () => {
     setIsAssessmentOpen,
     openAssessmentModal,
     setIsDigiLockerModalOpen,
+    setIsOnboardingOpen,
     updateUserSkill,
     scoringWeights,
     t,
@@ -213,6 +215,15 @@ export const StudentHome: React.FC = () => {
               >
                 <GitFork className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Change Target</span>
+              </button>
+
+              <button
+                onClick={() => setIsOnboardingOpen(true)}
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+                title="Edit your education level, branch/trade, and current year"
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-[#F28C28]" />
+                <span>Edit Profile & Trade</span>
               </button>
             </div>
           </div>

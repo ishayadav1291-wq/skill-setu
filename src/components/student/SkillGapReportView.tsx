@@ -110,7 +110,7 @@ export const SkillGapReportView: React.FC = () => {
                 TARGET ROLE DIAGNOSTICS
               </span>
               <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
-                • NSQF Level {targetRole.nsqfLevel}
+                • Level {targetRole.nsqfLevel}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">

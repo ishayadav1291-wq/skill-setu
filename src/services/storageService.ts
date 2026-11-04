@@ -6,6 +6,7 @@ import {
   ScoringWeights,
   StudentProfile,
 } from '../types';
+import { CloudDatabaseService } from './firebase';
 
 const STORAGE_KEYS = {
   PROFILE_PREFIX: 'skillsetu_profile_',
@@ -105,6 +106,11 @@ export const StorageService = {
   saveProfile(personaKey: string, profile: StudentProfile): void {
     const key = `${STORAGE_KEYS.PROFILE_PREFIX}${personaKey}`;
     safeSetItem(key, profile);
+    try {
+      CloudDatabaseService.saveUserProfile(profile).catch(() => {});
+    } catch {
+      // In-memory or test environment
+    }
   },
 
   // Active persona
@@ -127,6 +133,11 @@ export const StorageService = {
     const updated = [record, ...existing.filter((r) => r.id !== record.id)];
     const key = `${STORAGE_KEYS.ASSESSMENT_HISTORY}_${personaKey}`;
     safeSetItem(key, updated);
+    try {
+      CloudDatabaseService.saveAssessment(record).catch(() => {});
+    } catch {
+      // In-memory or test environment
+    }
     return updated;
   },
 
@@ -141,6 +152,11 @@ export const StorageService = {
     const updated = [cert, ...existing.filter((c) => c.id !== cert.id)];
     const key = `${STORAGE_KEYS.DIGILOCKER_CERTS}_${personaKey}`;
     safeSetItem(key, updated);
+    try {
+      CloudDatabaseService.saveCertificate(cert).catch(() => {});
+    } catch {
+      // In-memory or test environment
+    }
     return updated;
   },
 
@@ -153,6 +169,11 @@ export const StorageService = {
     const existing = this.loadMentorFeedbacks();
     const updated = [feedback, ...existing.filter((f) => f.id !== feedback.id)];
     safeSetItem(STORAGE_KEYS.MENTOR_FEEDBACKS, updated);
+    try {
+      CloudDatabaseService.saveMentorFeedback(feedback).catch(() => {});
+    } catch {
+      // In-memory or test environment
+    }
     return updated;
   },
 

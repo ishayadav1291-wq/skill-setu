@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or vocational learner profile including verified skills, education, and target career role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the user" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "phone": { "type": "string", "description": "Mobile phone number used for login" },
+        "email": { "type": "string", "description": "Email address of the user" },
+        "educationLevel": { "type": "string", "description": "Education qualification level" },
+        "institutionName": { "type": "string", "description": "College or ITI institution name" },
+        "branch": { "type": "string", "description": "Branch, stream, or vocational trade" },
+        "year": { "type": "string", "description": "Current academic year or status" },
+        "interests": { "type": "array", "description": "Vocational domain interest areas" },
+        "weeklyHours": { "type": "number", "description": "Available study hours per week" },
+        "targetRoleId": { "type": "string", "description": "Identifier of the target vocational career role" },
+        "preferredLanguage": { "type": "string", "description": "Preferred interface language" },
+        "skills": { "type": "object", "description": "Map of user skills with competency levels and verification status" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last update" }
+      },
+      "required": ["id", "name", "educationLevel"]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "Diagnostic quiz or skill assessment submission record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Assessment record identifier" },
+        "userId": { "type": "string", "description": "User identifier who completed assessment" },
+        "cluster": { "type": "string", "description": "Technical trade cluster" },
+        "quizName": { "type": "string", "description": "Title of the quiz taken" },
+        "totalQuestions": { "type": "number", "description": "Total number of questions" },
+        "score": { "type": "number", "description": "Percentage score achieved" },
+        "correctCount": { "type": "number", "description": "Number of correct answers" },
+        "timestamp": { "type": "string", "description": "Timestamp when quiz was completed" }
+      },
+      "required": ["id", "userId", "score"]
+    },
+    "DigiLockerCertificate": {
+      "title": "DigiLockerCertificate",
+      "description": "Verified government skill credentials imported via DigiLocker.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique certificate identifier" },
+        "userId": { "type": "string", "description": "Associated user identifier" },
+        "docType": { "type": "string", "description": "Document classification type" },
+        "title": { "type": "string", "description": "Official title of the certificate" },
+        "issuer": { "type": "string", "description": "Issuing authority (e.g. DGT, ASSC, NAPS)" },
+        "issuanceDate": { "type": "string", "description": "Issuance date" },
+        "docNumber": { "type": "string", "description": "Document registration or roll number" },
+        "credentialUri": { "type": "string", "description": "DigiLocker credential URI" }
+      },
+      "required": ["id", "userId", "title", "issuer"]
+    },
+    "MentorFeedback": {
+      "title": "MentorFeedback",
+      "description": "Industry mentor or recruiter practical endorsement and feedback record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique endorsement identifier" },
+        "studentId": { "type": "string", "description": "Candidate user identifier" },
+        "studentName": { "type": "string", "description": "Candidate name" },
+        "mentorName": { "type": "string", "description": "Evaluating mentor name" },
+        "company": { "type": "string", "description": "Industry organization" },
+        "role": { "type": "string", "description": "Mentor role" },
+        "rating": { "type": "number", "description": "Rating score out of 5" },
+        "notes": { "type": "string", "description": "Evaluation notes" },
+        "endorsedSkills": { "type": "array", "description": "List of validated skills" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["id", "studentId", "mentorName", "rating"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles for students, learners, and administrators."
+    },
+    "/assessments/{assessmentId}": {
+      "schema": "AssessmentRecord",
+      "description": "Completed vocational skill assessment and diagnostic quiz logs."
+    },
+    "/certificates/{certificateId}": {
+      "schema": "DigiLockerCertificate",
+      "description": "Imported verifiable credentials and marksheet certifications."
+    },
+    "/mentorFeedbacks/{feedbackId}": {
+      "schema": "MentorFeedback",
+      "description": "Recruiter and mentor technical skill endorsements and evaluation records."
+    }
+  }
+}

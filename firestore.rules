@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isValidId(userId);
+    }
+
+    match /assessments/{assessmentId} {
+      allow read: if true;
+      allow write: if isValidId(assessmentId);
+    }
+
+    match /certificates/{certificateId} {
+      allow read: if true;
+      allow write: if isValidId(certificateId);
+    }
+
+    match /mentorFeedbacks/{feedbackId} {
+      allow read: if true;
+      allow write: if isValidId(feedbackId);
+    }
+  }
+}

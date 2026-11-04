@@ -58,7 +58,7 @@ const MainContent: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-[#F7F9FC] dark:bg-[#070D1E] text-slate-900 dark:text-slate-100 transition-colors duration-150">
       <TopNavbar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-20 md:pb-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-24 lg:pb-12">
         {renderView()}
       </main>
 
