@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { TrafficAnalyticsService } from './services/firebase';
 import { LoginPage } from './components/auth/LoginPage';
 import { TopNavbar } from './components/layout/TopNavbar';
 import { BottomNav } from './components/layout/BottomNav';
@@ -22,6 +23,18 @@ import { PmkvyDashboardView } from './components/pmkvy/PmkvyDashboardView';
 
 const MainContent: React.FC = () => {
   const { isAuthenticated, role, activeView } = useApp();
+
+  // Track 1 visit per browser session in free-tier daily Firestore summary
+  useEffect(() => {
+    void TrafficAnalyticsService.trackEvent('visits', 'site_visit');
+  }, []);
+
+  // Track 1 Dashboard view per browser session when Dashboard is opened
+  useEffect(() => {
+    if (isAuthenticated && activeView === 'pmkvy') {
+      void TrafficAnalyticsService.trackEvent('dashboardViews', 'dashboard_view');
+    }
+  }, [isAuthenticated, activeView]);
 
   // If user is not logged in, start on Login Page
   if (!isAuthenticated) {
@@ -76,10 +89,53 @@ const MainContent: React.FC = () => {
   );
 };
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; message: string }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false, message: '' };
+  }
+
+  static getDerivedStateFromError(error: unknown) {
+    return {
+      hasError: true,
+      message: error instanceof Error ? error.message : 'An unexpected display error occurred.',
+    };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-[#F7F9FC] dark:bg-[#070D1E] p-6">
+          <div className="max-w-md w-full bg-white dark:bg-[#0D1836] border border-slate-200 dark:border-[#1E2D52] rounded-2xl p-6 text-center space-y-3 shadow-xs">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              Something went wrong
+            </h2>
+            <p className="text-xs text-slate-600 dark:text-slate-300 break-words">
+              {this.state.message}
+            </p>
+            <button
+              onClick={() => this.setState({ hasError: false, message: '' })}
+              className="px-4 py-2 rounded-xl bg-[#1F4E79] hover:bg-[#143552] text-white text-xs font-semibold cursor-pointer"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <AppProvider>
-      <MainContent />
-    </AppProvider>
+    <AppErrorBoundary>
+      <AppProvider>
+        <MainContent />
+      </AppProvider>
+    </AppErrorBoundary>
   );
 }

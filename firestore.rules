@@ -1,28 +1,197 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
     function isValidId(id) {
-      return id is string && id.size() > 0 && id.size() <= 128;
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(dateKey) {
+      return dateKey is string && dateKey.size() == 10 && dateKey.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ishayadav1291@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isNonNegBoundedInt(val, maxVal) {
+      return val is int && val >= 0 && val <= maxVal;
+    }
+
+    function isSafeDelta(nextVal, prevVal) {
+      return nextVal is int && prevVal is int && nextVal >= prevVal && (nextVal - prevVal) <= 5 && nextVal <= 10000000;
+    }
+
+    function isValidDailyTrafficCreate(data, dateKey) {
+      return data.keys().hasAll([
+          'date',
+          'visits',
+          'dashboardViews',
+          'aiQueries',
+          'quizCompletions',
+          'certificateVerifications',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'date',
+          'visits',
+          'dashboardViews',
+          'aiQueries',
+          'quizCompletions',
+          'certificateVerifications',
+          'updatedAt'
+        ])
+        && data.date == dateKey
+        && isNonNegBoundedInt(data.visits, 5)
+        && isNonNegBoundedInt(data.dashboardViews, 5)
+        && isNonNegBoundedInt(data.aiQueries, 5)
+        && isNonNegBoundedInt(data.quizCompletions, 5)
+        && isNonNegBoundedInt(data.certificateVerifications, 5)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDailyTrafficUpdate(nextData, prevData, dateKey) {
+      return nextData.keys().hasAll([
+          'date',
+          'visits',
+          'dashboardViews',
+          'aiQueries',
+          'quizCompletions',
+          'certificateVerifications',
+          'updatedAt'
+        ])
+        && nextData.keys().hasOnly([
+          'date',
+          'visits',
+          'dashboardViews',
+          'aiQueries',
+          'quizCompletions',
+          'certificateVerifications',
+          'updatedAt'
+        ])
+        && nextData.date == dateKey
+        && nextData.date == prevData.date
+        && nextData.diff(prevData).affectedKeys().hasOnly([
+          'visits',
+          'dashboardViews',
+          'aiQueries',
+          'quizCompletions',
+          'certificateVerifications',
+          'updatedAt'
+        ])
+        && isSafeDelta(nextData.visits, prevData.visits)
+        && isSafeDelta(nextData.dashboardViews, prevData.dashboardViews)
+        && isSafeDelta(nextData.aiQueries, prevData.aiQueries)
+        && isSafeDelta(nextData.quizCompletions, prevData.quizCompletions)
+        && isSafeDelta(nextData.certificateVerifications, prevData.certificateVerifications)
+        && nextData.updatedAt == request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['id', 'name', 'educationLevel'])
+        && data.keys().hasOnly([
+          'id', 'name', 'phone', 'email', 'educationLevel', 'institutionName',
+          'branch', 'year', 'interests', 'weeklyHours', 'targetRoleId',
+          'preferredLanguage', 'skills', 'updatedAt'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.educationLevel is string && data.educationLevel.size() > 0 && data.educationLevel.size() <= 64
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 32))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('institutionName' in data) || (data.institutionName is string && data.institutionName.size() <= 160))
+        && (!('branch' in data) || (data.branch is string && data.branch.size() <= 120))
+        && (!('year' in data) || (data.year is string && data.year.size() <= 64))
+        && (!('interests' in data) || (data.interests is list && data.interests.size() <= 20))
+        && (!('weeklyHours' in data) || (data.weeklyHours is number && data.weeklyHours >= 1 && data.weeklyHours <= 60))
+        && (!('targetRoleId' in data) || (data.targetRoleId is string && data.targetRoleId.size() <= 100))
+        && (!('preferredLanguage' in data) || (data.preferredLanguage is string && data.preferredLanguage.size() <= 16))
+        && (!('skills' in data) || data.skills is map)
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
+    }
+
+    function isValidAssessment(data) {
+      return data.keys().hasAll(['id', 'score'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.score is number && data.score >= 0 && data.score <= 100
+        && (!('quizName' in data) || (data.quizName is string && data.quizName.size() <= 160))
+        && (!('cluster' in data) || (data.cluster is string && data.cluster.size() <= 100))
+        && (!('syncedAt' in data) || (data.syncedAt is string && data.syncedAt.size() <= 40));
+    }
+
+    function isValidCertificate(data) {
+      return data.keys().hasAll(['id', 'title', 'issuer'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.issuer is string && data.issuer.size() > 0 && data.issuer.size() <= 160
+        && (!('syncedAt' in data) || (data.syncedAt is string && data.syncedAt.size() <= 40));
+    }
+
+    function isValidMentorFeedback(data) {
+      return data.keys().hasAll(['id', 'studentId', 'mentorName', 'rating'])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 128
+        && data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 128
+        && data.mentorName is string && data.mentorName.size() > 0 && data.mentorName.size() <= 120
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 1200))
+        && (!('endorsedSkills' in data) || (data.endorsedSkills is list && data.endorsedSkills.size() <= 20))
+        && (!('syncedAt' in data) || (data.syncedAt is string && data.syncedAt.size() <= 40));
+    }
+
+    // Read-only connectivity probe document for SDK boot check
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Daily aggregated website traffic (zero PII, bounded atomic increments)
+    match /dailyAnalytics/{dateKey} {
+      allow get: if isValidDateKey(dateKey);
+      allow list: if true;
+      allow create: if isValidDateKey(dateKey) && isValidDailyTrafficCreate(incoming(), dateKey);
+      allow update: if isValidDateKey(dateKey) && isValidDailyTrafficUpdate(incoming(), existing(), dateKey);
+      allow delete: if isAdmin();
     }
 
     match /users/{userId} {
-      allow read: if true;
-      allow write: if isValidId(userId);
+      allow get: if isValidId(userId);
+      allow list: if true;
+      allow create, update: if isValidId(userId) && isValidUserProfile(incoming());
+      allow delete: if isAdmin();
     }
 
     match /assessments/{assessmentId} {
-      allow read: if true;
-      allow write: if isValidId(assessmentId);
+      allow get: if isValidId(assessmentId);
+      allow list: if true;
+      allow create, update: if isValidId(assessmentId) && isValidAssessment(incoming());
+      allow delete: if isAdmin();
     }
 
     match /certificates/{certificateId} {
-      allow read: if true;
-      allow write: if isValidId(certificateId);
+      allow get: if isValidId(certificateId);
+      allow list: if true;
+      allow create, update: if isValidId(certificateId) && isValidCertificate(incoming());
+      allow delete: if isAdmin();
     }
 
     match /mentorFeedbacks/{feedbackId} {
-      allow read: if true;
-      allow write: if isValidId(feedbackId);
+      allow get: if isValidId(feedbackId);
+      allow list: if true;
+      allow create, update: if isValidId(feedbackId) && isValidMentorFeedback(incoming());
+      allow delete: if isAdmin();
     }
   }
 }

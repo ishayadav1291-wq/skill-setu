@@ -6,7 +6,7 @@ import {
   ScoringWeights,
   StudentProfile,
 } from '../types';
-import { CloudDatabaseService } from './firebase';
+import { CloudDatabaseService, TrafficAnalyticsService } from './firebase';
 
 const STORAGE_KEYS = {
   PROFILE_PREFIX: 'skillsetu_profile_',
@@ -135,6 +135,7 @@ export const StorageService = {
     safeSetItem(key, updated);
     try {
       CloudDatabaseService.saveAssessment(record).catch(() => {});
+      TrafficAnalyticsService.trackEvent('quizCompletions').catch(() => {});
     } catch {
       // In-memory or test environment
     }
@@ -154,6 +155,7 @@ export const StorageService = {
     safeSetItem(key, updated);
     try {
       CloudDatabaseService.saveCertificate(cert).catch(() => {});
+      TrafficAnalyticsService.trackEvent('certificateVerifications').catch(() => {});
     } catch {
       // In-memory or test environment
     }

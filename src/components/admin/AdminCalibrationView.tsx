@@ -4,16 +4,13 @@ import {
   CheckCircle2,
   Award,
   RefreshCw,
-  Database,
-  BarChart2,
-  TrendingUp,
-  FileSpreadsheet,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { DEFAULT_SCORING_WEIGHTS } from '../../services/recommendationEngine';
 import { SKILLS_TAXONOMY } from '../../data/skillsData';
 import { CAREER_ROLES } from '../../data/rolesData';
 import { COURSES_CATALOG } from '../../data/coursesData';
+import { LiveTrafficPanel } from './LiveTrafficPanel';
 
 export const AdminCalibrationView: React.FC = () => {
   const { scoringWeights, setScoringWeights } = useApp();
@@ -37,6 +34,9 @@ export const AdminCalibrationView: React.FC = () => {
 
   return (
     <div className="space-y-6 pb-12 animate-in fade-in duration-300">
+      {/* Live Free-Tier Traffic & Firestore Database Overview */}
+      <LiveTrafficPanel />
+
       {/* Top Banner */}
       <div className="bg-white dark:bg-[#0D1836] rounded-3xl p-6 border border-slate-200 dark:border-[#1E2D52] shadow-xs transition-colors">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

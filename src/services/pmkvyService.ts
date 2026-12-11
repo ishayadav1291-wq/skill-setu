@@ -1,3 +1,5 @@
+import { TrafficAnalyticsService } from './firebase';
+
 export interface PmkvyLiveFetchMeta {
   source_url: string;
   fetched_at: string;
@@ -303,6 +305,7 @@ export async function queryPmkvyAiAnalyst(
   if (typeof data.answer !== 'string' || !data.answer.trim()) {
     throw new Error('AI Analyst returned an empty response. Please try again.');
   }
+  void TrafficAnalyticsService.trackEvent('aiQueries');
   return {
     model: typeof data.model === 'string' && data.model ? data.model : 'gemini-4-hydrogen',
     grounded: Boolean(data.grounded),

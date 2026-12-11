@@ -71,6 +71,26 @@
         "createdAt": { "type": "string", "description": "Creation timestamp" }
       },
       "required": ["id", "studentId", "mentorName", "rating"]
+    },
+    "DailyTraffic": {
+      "title": "DailyTraffic",
+      "description": "Compact daily aggregated website traffic and feature usage counters (1 document per UTC date, zero PII).",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10,
+          "description": "UTC date key in YYYY-MM-DD format"
+        },
+        "visits": { "type": "number", "description": "Unique browser sessions recorded for the day" },
+        "dashboardViews": { "type": "number", "description": "Sessions that opened the PMKVY Dashboard" },
+        "aiQueries": { "type": "number", "description": "AI Analyst and AI Mentor requests" },
+        "quizCompletions": { "type": "number", "description": "Diagnostic skill quizzes completed" },
+        "certificateVerifications": { "type": "number", "description": "DigiLocker credentials verified" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest atomic increment" }
+      },
+      "required": ["date", "visits", "dashboardViews", "aiQueries", "quizCompletions", "certificateVerifications", "updatedAt"]
     }
   },
   "firestore": {
@@ -89,6 +109,10 @@
     "/mentorFeedbacks/{feedbackId}": {
       "schema": "MentorFeedback",
       "description": "Recruiter and mentor technical skill endorsements and evaluation records."
+    },
+    "/dailyAnalytics/{dateKey}": {
+      "schema": "DailyTraffic",
+      "description": "Daily aggregated website traffic and feature usage counters."
     }
   }
 }

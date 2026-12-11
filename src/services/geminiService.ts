@@ -1,6 +1,7 @@
 import { Language, StudentProfile } from '../types';
 import { CAREER_ROLES } from '../data/rolesData';
 import { calculateRoleGaps } from './recommendationEngine';
+import { TrafficAnalyticsService } from './firebase';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -33,21 +34,49 @@ export async function askAIMentor(
     `Partial Skills: ${partialSkills || 'None'}`,
   ].join('\n');
 
-  const response = await fetch('/api/ai/mentor', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      query: userQuery,
-      language,
-      profileContext,
-    }),
-  });
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const response = await fetch('/api/ai/mentor', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        query: userQuery,
+        language,
+        profileContext,
+      }),
+    });
 
-  const data = (await response.json().catch(() => ({}))) as { reply?: string; error?: string };
+    const contentType = response.headers.get('content-type') || '';
+    const text = await response.text();
+    const looksLikeHtml = contentType.includes('text/html') || text.trimStart().startsWith('<');
 
-  if (!response.ok) {
-    throw new Error(data.error || `Request failed with status ${response.status}`);
+    if (looksLikeHtml && attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+      continue;
+    }
+
+    let data: { reply?: string; error?: string } = {};
+    if (text.trim().length > 0) {
+      try {
+        data = JSON.parse(text) as { reply?: string; error?: string };
+      } catch {
+        if (!response.ok) {
+          throw new Error(`AI Mentor request failed (${response.status})`);
+        }
+        throw new Error('The server was briefly restarting. Please send your question again.');
+      }
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || `Request failed with status ${response.status}`);
+    }
+
+    void TrafficAnalyticsService.trackEvent('aiQueries');
+    return data.reply || 'No response returned from the AI Career Advisor.';
   }
 
-  return data.reply || 'No response returned from the AI Career Advisor.';
+  throw new Error('AI Career Advisor is temporarily unavailable. Please try again.');
 }
