@@ -86,7 +86,7 @@ export const LearningPathwayView: React.FC = () => {
           {/* Hours per week buttons */}
           <div className="flex items-center gap-1.5 self-start sm:self-center">
             <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold mr-1">Study time:</span>
-            {[4, 6, 8, 12].map((h) => (
+            {[2, 4, 6, 8, 12].map((h) => (
               <button
                 key={h}
                 onClick={() => handleHoursChange(h)}

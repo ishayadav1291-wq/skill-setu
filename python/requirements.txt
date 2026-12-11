@@ -1,0 +1,10 @@
+# SkillSetu AI — Python Data & AI Stack Requirements
+# Note: pmkvy_scraper.py, analytics_engine.py, and ai_pipeline.py run with
+# Python 3.10+ standard library out-of-the-box (zero mandatory third-party deps).
+# Install these optional packages if extending into FastAPI / Jupyter / Pandas notebooks:
+
+google-genai>=1.10.0
+pandas>=2.2.0
+requests>=2.32.0
+fastapi>=0.115.0
+uvicorn>=0.32.0

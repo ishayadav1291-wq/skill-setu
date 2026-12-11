@@ -50,11 +50,15 @@ export const AIMentorChatView: React.FC = () => {
       const reply = await askAIMentor(text, profile, messages, language);
       setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
     } catch (err) {
+      const errorMessage =
+        err instanceof Error && err.message
+          ? err.message
+          : 'I encountered an issue processing your query. Please try again.';
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          content: 'I encountered an issue processing your query. Please try again.',
+          content: errorMessage,
         },
       ]);
     } finally {

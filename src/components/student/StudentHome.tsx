@@ -31,6 +31,7 @@ export const StudentHome: React.FC = () => {
     setIsAssessmentOpen,
     openAssessmentModal,
     setIsDigiLockerModalOpen,
+    setIsCertificateModalOpen,
     setIsOnboardingOpen,
     updateUserSkill,
     scoringWeights,
@@ -224,6 +225,24 @@ export const StudentHome: React.FC = () => {
               >
                 <GraduationCap className="w-3.5 h-3.5 text-[#F28C28]" />
                 <span>Edit Profile & Trade</span>
+              </button>
+
+              <button
+                onClick={() => setIsCertificateModalOpen(true)}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800 transition-colors flex items-center gap-1.5 cursor-pointer"
+                title="View your verifiable NSQF-aligned completion certificate"
+              >
+                <Award className="w-3.5 h-3.5 text-[#2E8B57]" />
+                <span>View Certificate</span>
+              </button>
+
+              <button
+                onClick={() => setActiveView('pmkvy')}
+                className="px-3 py-1.5 rounded-xl text-xs font-bold text-[#B85D00] dark:text-[#FFB35C] bg-[#F28C28]/15 dark:bg-[#F28C28]/20 hover:bg-[#F28C28]/25 border border-[#F28C28]/50 transition-colors flex items-center gap-1.5 cursor-pointer"
+                title="Open live National Skilling & Research Dashboard"
+              >
+                <Layers className="w-3.5 h-3.5 text-[#F28C28]" />
+                <span>Dashboard</span>
               </button>
             </div>
           </div>

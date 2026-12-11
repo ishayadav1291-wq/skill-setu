@@ -112,6 +112,42 @@ export const SKILLS_TAXONOMY: SkillDefinition[] = [
     description: 'Responsive web design, modern JavaScript, component-based UI.',
     nsqfLevelEquivalent: 5,
   },
+  {
+    id: 'fullstack_react_node',
+    name: 'Full Stack Development (React, Node.js & APIs)',
+    nameHi: 'फुल स्टैक वेब विकास (रिएक्ट एवं नोड)',
+    nameMr: 'फुल स्टॅक वेब डेव्हलपमेंट (रिअॅक्ट आणि नोड)',
+    cluster: 'it_data',
+    description: 'RESTful API architecture, React hooks, state management, Express server routing and authentication.',
+    nsqfLevelEquivalent: 6,
+  },
+  {
+    id: 'dsa_algorithms',
+    name: 'Data Structures & Algorithms (DSA)',
+    nameHi: 'डेटा स्ट्रक्चर एवं एल्गोरिदम (डीएसए)',
+    nameMr: 'डेटा स्ट्रक्चर्स आणि अल्गोरिदम्स (डीएसए)',
+    cluster: 'it_data',
+    description: 'Time/space complexity, arrays, linked lists, trees, binary search, and dynamic programming.',
+    nsqfLevelEquivalent: 5,
+  },
+  {
+    id: 'ml_ai_tools',
+    name: 'Machine Learning & AI Tools',
+    nameHi: 'मशीन लर्निंग एवं एआई टूल्स',
+    nameMr: 'मशीन लर्निंग आणि एआय साधने',
+    cluster: 'it_data',
+    description: 'Model evaluation, Scikit-learn, prompt engineering, LLM API integration, and computer vision basics.',
+    nsqfLevelEquivalent: 6,
+  },
+  {
+    id: 'aptitude_placement',
+    name: 'Placement Quantitative & Logical Aptitude',
+    nameHi: 'कैंपस प्लेसमेंट योग्यता एवं तार्किक क्षमता',
+    nameMr: 'कॅम्पस प्लेसमेंट योग्यता आणि तार्किक तर्क',
+    cluster: 'foundational',
+    description: 'Quantitative problem solving, logical deduction, data interpretation, and verbal speed drills.',
+    nsqfLevelEquivalent: 4,
+  },
 
   // Manufacturing & Mechanical Cluster
   {

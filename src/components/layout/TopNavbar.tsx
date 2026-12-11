@@ -40,6 +40,7 @@ export const TopNavbar: React.FC = () => {
     { id: 'gaps', label: t('navGapReport') },
     { id: 'pathway', label: t('navPathway') },
     { id: 'opportunities', label: t('navOpportunities') },
+    { id: 'pmkvy', label: 'Dashboard', highlighted: true },
     { id: 'chat', label: t('navChat') },
   ];
 
@@ -49,7 +50,7 @@ export const TopNavbar: React.FC = () => {
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo & Name */}
           <div
-            onClick={() => setActiveView('home')}
+            onClick={() => setActiveView(role === 'student' ? 'home' : role)}
             className="flex items-center gap-3 cursor-pointer select-none"
           >
             <div className="w-9 h-9 rounded-xl bg-[#1F4E79] flex items-center justify-center text-white shadow-xs">
@@ -67,25 +68,53 @@ export const TopNavbar: React.FC = () => {
             </div>
           </div>
 
-          {/* Desktop Primary Nav (Student Mode) */}
-          {role === 'student' && (
+          {/* Desktop Primary Nav */}
+          {role === 'student' ? (
             <nav className="hidden lg:flex items-center space-x-1">
               {studentNavItems.map((item) => {
                 const isActive = activeView === item.id;
+                const isHighlighted = 'highlighted' in item && item.highlighted;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setActiveView(item.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                      isActive
+                    className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                      isHighlighted
+                        ? isActive
+                          ? 'bg-[#F28C28] text-slate-950 font-extrabold shadow-xs ring-2 ring-[#F28C28]/40'
+                          : 'bg-[#F28C28]/15 dark:bg-[#F28C28]/20 text-[#B85D00] dark:text-[#FFB35C] border border-[#F28C28]/50 font-bold hover:bg-[#F28C28]/25'
+                        : isActive
                         ? 'bg-blue-50 dark:bg-[#1E2E54] text-[#1F4E79] dark:text-sky-300 font-bold'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
+                        : 'font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                   >
                     {item.label}
                   </button>
                 );
               })}
+            </nav>
+          ) : (
+            <nav className="hidden md:flex items-center space-x-1.5">
+              <button
+                onClick={() => setActiveView(role)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  activeView !== 'pmkvy'
+                    ? 'bg-blue-50 dark:bg-[#1E2E54] text-[#1F4E79] dark:text-sky-300 font-bold'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {role === 'institution' ? 'TPO Dashboard' : role === 'mentor' ? 'Recruiter Portal' : 'Calibration'}
+              </button>
+              <button
+                onClick={() => setActiveView('pmkvy')}
+                className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                  activeView === 'pmkvy'
+                    ? 'bg-[#F28C28] text-slate-950 font-extrabold shadow-xs ring-2 ring-[#F28C28]/40'
+                    : 'bg-[#F28C28]/15 dark:bg-[#F28C28]/20 text-[#B85D00] dark:text-[#FFB35C] border border-[#F28C28]/50 font-bold hover:bg-[#F28C28]/25'
+                }`}
+              >
+                Dashboard
+              </button>
             </nav>
           )}
 

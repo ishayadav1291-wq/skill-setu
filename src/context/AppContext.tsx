@@ -60,6 +60,8 @@ interface AppContextType {
   openAssessmentModal: (tab?: 'quiz' | 'self' | 'resume') => void;
   isDigiLockerModalOpen: boolean;
   setIsDigiLockerModalOpen: (open: boolean) => void;
+  isCertificateModalOpen: boolean;
+  setIsCertificateModalOpen: (open: boolean) => void;
   isAuthenticated: boolean;
   login: (
     personaKey?: 'riya' | 'amit' | 'sneha' | 'new' | string,
@@ -115,6 +117,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAssessmentOpen, setIsAssessmentOpen] = useState<boolean>(false);
   const [assessmentInitialTab, setAssessmentInitialTab] = useState<'quiz' | 'self' | 'resume'>('quiz');
   const [isDigiLockerModalOpen, setIsDigiLockerModalOpen] = useState<boolean>(false);
+  const [isCertificateModalOpen, setIsCertificateModalOpen] = useState<boolean>(false);
   const [lastStorageSync, setLastStorageSync] = useState<string>(() => StorageService.getLastSyncTime());
 
   const openAssessmentModal = (tab: 'quiz' | 'self' | 'resume' = 'quiz') => {
@@ -573,6 +576,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openAssessmentModal,
         isDigiLockerModalOpen,
         setIsDigiLockerModalOpen,
+        isCertificateModalOpen,
+        setIsCertificateModalOpen,
         assessmentHistory,
         addAssessmentRecord,
         digilockerCertificates,

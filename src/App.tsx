@@ -13,10 +13,12 @@ import { OpportunitiesView } from './components/student/OpportunitiesView';
 import { AIMentorChatView } from './components/student/AIMentorChatView';
 import { SkillAssessmentModal } from './components/student/SkillAssessmentModal';
 import { DigiLockerModal } from './components/student/DigiLockerModal';
+import { VerifiableCertificateModal } from './components/student/VerifiableCertificateModal';
 import { OnboardingWizard } from './components/student/OnboardingWizard';
 import { InstitutionDashboard } from './components/institution/InstitutionDashboard';
 import { MentorPortal } from './components/mentor/MentorPortal';
 import { AdminCalibrationView } from './components/admin/AdminCalibrationView';
+import { PmkvyDashboardView } from './components/pmkvy/PmkvyDashboardView';
 
 const MainContent: React.FC = () => {
   const { isAuthenticated, role, activeView } = useApp();
@@ -28,6 +30,7 @@ const MainContent: React.FC = () => {
 
   // Render role-specific or student view
   const renderView = () => {
+    if (activeView === 'pmkvy') return <PmkvyDashboardView />;
     if (role === 'institution') return <InstitutionDashboard />;
     if (role === 'mentor') return <MentorPortal />;
     if (role === 'admin') return <AdminCalibrationView />;
@@ -67,6 +70,7 @@ const MainContent: React.FC = () => {
       {/* Global Modals */}
       <SkillAssessmentModal />
       <DigiLockerModal />
+      <VerifiableCertificateModal />
       <OnboardingWizard />
     </div>
   );
