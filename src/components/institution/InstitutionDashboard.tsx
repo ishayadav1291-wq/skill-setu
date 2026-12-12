@@ -174,34 +174,37 @@ export const InstitutionDashboard: React.FC = () => {
           {INSTITUTION_HEATMAP_DATA.map((item, idx) => (
             <div
               key={idx}
-              className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
+              className="p-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#172A54] border border-[#DCE5F2] dark:border-[#2C467E] flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs transition-colors"
             >
               <div className="md:w-1/3">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-900">{item.skill}</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-700">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-bold text-[#0F172A] dark:text-white">{item.skill}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#E2E8F0] dark:bg-[#DCEBFF] text-black">
                     {item.cluster}
                   </span>
                 </div>
-                <span className="text-[11px] text-slate-500">
-                  Market Demand: <strong className="text-slate-700">{item.marketDemandRank}</strong>
+                <span className="text-[11px] text-[#475569] dark:text-[#B8CCF0] mt-0.5 block">
+                  Market Demand:{' '}
+                  <strong className="text-[#0F172A] dark:text-white">{item.marketDemandRank}</strong>
                 </span>
               </div>
 
               {/* Progress bar of missing cohort % */}
               <div className="flex-1 space-y-1">
-                <div className="flex justify-between text-[11px] text-slate-600">
+                <div className="flex justify-between text-[11px] text-[#334155] dark:text-[#D7E4FA]">
                   <span>Students Needing Skill:</span>
-                  <span className="font-bold text-rose-600">{item.missingCohortPct}% of Cohort</span>
+                  <span className="font-bold text-[#DC2626] dark:text-[#FCA5A5]">
+                    {item.missingCohortPct}% of Cohort
+                  </span>
                 </div>
-                <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                <div className="w-full bg-[#DCE4F0] dark:bg-[#0B152E] h-2.5 rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
                       item.missingCohortPct > 65
-                        ? 'bg-[#C0392B]'
+                        ? 'bg-[#DC2626] dark:bg-[#F87171]'
                         : item.missingCohortPct > 45
-                        ? 'bg-[#F28C28]'
-                        : 'bg-amber-400'
+                        ? 'bg-[#F28C28] dark:bg-[#FB923C]'
+                        : 'bg-amber-400 dark:bg-amber-300'
                     }`}
                     style={{ width: `${item.missingCohortPct}%` }}
                   />
@@ -210,12 +213,12 @@ export const InstitutionDashboard: React.FC = () => {
 
               <div className="md:w-36 text-right shrink-0">
                 <span
-                  className={`text-[10px] font-black uppercase px-2 py-0.5 rounded ${
+                  className={`inline-block text-[10px] font-black uppercase px-2.5 py-1 rounded-md border ${
                     item.priority === 'Critical Gap'
-                      ? 'bg-rose-100 text-rose-800'
+                      ? 'bg-[#FFE4E6] text-[#9F1239] border-[#FECDD3] dark:bg-[#7F1D1D]/70 dark:text-[#FECACA] dark:border-[#F87171]/50'
                       : item.priority === 'High Deficit'
-                      ? 'bg-orange-100 text-orange-800'
-                      : 'bg-blue-100 text-[#1F4E79]'
+                      ? 'bg-[#FFEDD5] text-[#9A3412] border-[#FED7AA] dark:bg-[#7C2D12]/70 dark:text-[#FDE68A] dark:border-[#FBBF24]/50'
+                      : 'bg-[#DBEAFE] text-[#1E3A8A] border-[#BFDBFE] dark:bg-[#0C4A6E]/80 dark:text-[#BAE6FD] dark:border-[#38BDF8]/50'
                   }`}
                 >
                   {item.priority}

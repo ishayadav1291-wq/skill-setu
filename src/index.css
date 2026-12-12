@@ -46,6 +46,7 @@
 
 .dark .bg-slate-50,
 .dark .bg-slate-50\/50,
+.dark .bg-slate-50\/70,
 .dark .bg-slate-50\/80 {
   background-color: #131E3D !important;
 }
@@ -54,7 +55,8 @@
   background-color: #18264C !important;
 }
 
-.dark .hover\:bg-slate-50:hover {
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/70:hover {
   background-color: #192750 !important;
 }
 
