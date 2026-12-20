@@ -1,185 +1,213 @@
 # SkillSetu (कौशलसेतू)
+> **AI Career Guidance, Skill-Gap & PMKVY 4.0 Analytics Platform for Vocational Students in India**
 
-> **AI Career Guidance, NSQF Skill-Gap & PMKVY 4.0 Analytics Platform for Indian Students**
-
-[![React](https://img.shields.io/badge/React-19-2563EB?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Firebase](https://img.shields.io/badge/Firebase-Auth_%26_Firestore-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
-[![Tests](https://img.shields.io/badge/Tests-19%2F19_Passing-2E8B57)](./src/tests/runAllTests.ts)
-[![NSQF](https://img.shields.io/badge/NSQF-Levels_3--8-F28C28)](https://www.msde.gov.in/)
+[![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-blue.svg)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8.svg)](https://tailwindcss.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth_%26_Firestore-FFCA28.svg)](https://firebase.google.com/)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000.svg)](https://vercel.com/)
+[![Tests](https://img.shields.io/badge/Tests-19%20Passed-2E8B57.svg)](./src/tests/runAllTests.ts)
+[![NSQF](https://img.shields.io/badge/NSQF-Levels%203--8-F28C28.svg)](https://www.msde.gov.in/)
 
 ---
 
-## Overview
+## 🎯 What is SkillSetu?
 
-**SkillSetu** helps **ITI, Polytechnic, Diploma, and UG students** across India bridge the gap between their current skills and real industry roles.
+**SkillSetu** helps **ITI, Polytechnic, Diploma, and UG students** in India find the right job, discover their missing skills, explore live **PMKVY 4.0** data, and get certified step-by-step.
 
-Instead of generic career advice, SkillSetu combines **deterministic NSQF-aligned skill-gap scoring**, **personalized 8-week learning pathways**, **live PMKVY 4.0 / Skill India Digital analytics**, and **server-side Gemini AI guidance** in one platform.
-
----
-
-## Key Features
-
-- **Career Ladder Progression** — 4 vocational rungs from Starter (NSQF Level 4) to Specialist (Level 7) with salary bands and micro-advancement tracking.
-- **Explain-and-Challenge Scoring** — Transparent role fit score with **Stepping-Stone Role** guidance for learners below 50% readiness.
-- **Interactive What-If Simulator** — Preview how improving specific skills changes your readiness and role fit in real time.
-- **Multi-Modal Skill Calibration** — Diagnostic quizzes, resume/project upload (`.pdf`, `.docx`, `.txt`), and DigiLocker / NCVT credential verification.
-- **8-Week Learning Pathways** — Hour-budgeted roadmaps mapped to **SWAYAM**, **NPTEL**, **PMKVY 4.0**, and **NAPS** apprenticeships.
-- **PMKVY 4.0 Dashboard Hub** — Live Skill India Digital Power BI embeds, state & sector benchmarks, CSV export, and 40-response beta student survey insights.
-- **AI Analyst & Career Mentor** — Server-side Gemini endpoints for grounded PMKVY/survey insights and trilingual career mentoring.
-- **College TPO & Cohort Analytics** — Student readiness roster, cohort skill-gap heatmap vs. industry demand, batch tracking, nudges, and CSV reports.
-- **Live Traffic & Admin Calibration** — Configurable scoring weights plus privacy-friendly daily usage analytics backed by Firestore.
-- **Accessible & Multilingual** — High-contrast **Light / Dark mode** with full **English**, **हिन्दी (Hindi)**, and **मराठी (Marathi)** support and strict per-user data isolation.
+Instead of guessing or asking generic AI, SkillSetu uses **clear math formulas**, real **NSQF job levels**, **DigiLocker verification**, and **server-side Gemini AI** grounded in live Indian skilling data.
 
 ---
 
-## Role-Based Portals
+## ❌ The Problem
 
-| Role | Capabilities |
-| :--- | :--- |
-| **Student** | Skill diagnostics, Career Ladder, What-If Simulator, 8-week roadmap, AI Mentor, DigiLocker verification |
-| **Institution (TPO)** | Cohort readiness KPIs, Skill-Gap Heatmap, batch management, student roster, nudge dispatch, CSV export |
-| **Mentor / Recruiter** | Verified learner profiles, endorsements, and NAPS apprenticeship alignment |
-| **System Admin** | Live scoring-weight calibration and free-tier Firestore traffic & database overview |
-
----
-
-## Scoring Formula
-
-$$\text{Fit Score} = (0.60 \times \text{Measured Skills}) + (0.25 \times \text{Interest Fit}) + (0.15 \times \text{Market Demand})$$
-
-- **60% Measured Skills** — Evaluated against target role NSQF competency thresholds (Levels 0–5).
-- **25% Interest Fit** — Normalized overlap between student interests and role domain signals.
-- **15% Market Demand** — Hiring demand calibrated to Indian vocational and tech sectors.
+* **High Unemployment**: Over 60% of technical diploma and ITI graduates struggle to find relevant jobs.
+* **Vague Career Advice**: Generic websites say *"learn communication"* or *"study coding"* instead of specific workshop skills like *PLC Wiring*, *Safety PPE*, or *CNC G-Code*.
+* **No Stepping-Stones**: A student aiming for a high-level job (e.g. ₹50k/mo) gets discouraged with a low score, without knowing they can take an intermediate job (e.g. ₹20k/mo) first.
+* **Unverified Resumes**: Companies don't trust plain resume text; students have no easy way to prove practical skills.
+* **Language Barrier**: Most tools are English-only. Vocational students need Hindi and Marathi.
+* **Disconnected Skilling Data**: Students and colleges lack one clear view of PMKVY 4.0 trends, sector demand, and local placement gaps.
 
 ---
 
-## Architecture & Tech Stack
+## ✅ The Solution
+
+* **Accurate Match Score**: Calculates exact job readiness (%) using a clear, weighted formula.
+* **Penalty Skills**: Shows exactly which 2–3 missing skills are pulling your score down.
+* **"What-If" Simulator**: Move sliders on skills to see your job readiness jump in real-time.
+* **Stepping-Stone Ladder**: Recommends bridge jobs when you are under 50% ready for your dream job.
+* **DigiLocker & Skill India Digital**: Import official ITI trade certificates & marksheets with 1 click.
+* **Free 8-Week Roadmap**: Week-by-week plan using free government courses (SWAYAM, NPTEL, Skill India, NAPS).
+* **PMKVY 4.0 Dashboard Hub**: Live Skill India Digital Power BI embeds, state & sector benchmarks, CSV export, and 40-response beta student survey insights.
+* **AI Analyst & Career Mentor**: Server-side Gemini AI answering PMKVY/survey questions and mentoring students in their language.
+* **3 Languages + Dual Theme**: Available in **English**, **हिन्दी (Hindi)**, and **मराठी (Marathi)** with voice input plus **Light / Dark mode**.
+* **4 Portals**: Separate dashboards for **Student**, **College TPO**, **Industry Recruiter**, and **Admin** (with live traffic overview).
+
+---
+
+## 🏛️ System Architecture
 
 ```text
-React 19 + TypeScript + Vite 8 + Tailwind CSS v4 (Frontend SPA)
-        │
-        ├── Firebase Auth & Firestore  ── User accounts, profiles, daily analytics & RBAC rules
-        │
-        └── Backend API (/api/*)
-              ├── Vercel Serverless Functions  ── /api/*.ts (production deployment)
-              └── Express + Python 3 Pipeline  ── server.ts + python/*.py (full-stack server)
-                    ├── Live Skill India Digital (PMKVY) Power BI discovery
-                    ├── MSDE state/sector dataset & 40-response survey analytics
-                    └── Server-side Gemini AI (@google/genai) — key never exposed to client
++-------------------------------------------------------------------------------+
+|                               1. USER INTERFACE                               |
+|   * Student Home & Readiness Gauge       * Vocational Ladder & What-If Sliders|
+|   * PMKVY 4.0 Live Dashboard & Survey    * College TPO Cohort & Heatmap       |
+|   * 8-Week Learning Roadmap & AI Mentor  * Admin Calibration & Live Traffic   |
++---------------------------------------+---------------------------------------+
+                                        |
+                                        v
++-------------------------------------------------------------------------------+
+|                            2. STATE & PERSISTENCE                             |
+|   * Firebase Auth & Firestore: User accounts, profiles, daily traffic metrics |
+|   * StorageService: Local sync fallback (isolated per user, zero demo leaks)  |
++---------------------------------------+---------------------------------------+
+                                        |
+                   +--------------------+--------------------+
+                   |                                         |
+                   v                                         v
++--------------------------------------+  +-------------------------------------+
+|        3. CORE ALGORITHM ENGINE      |  |    4. BACKEND APIs & GOVT DATA      |
+|  * Weighted Skill Gap Formula        |  |  * Vercel Serverless (/api/*)       |
+|  * Semantic Interest Matching        |  |  * Express + Python 3 (server.ts)   |
+|  * Stepping-Stone Role Finder        |  |  * SIDH PMKVY 4.0 Power BI & CSV    |
+|  * 8-Week Pathway Generator          |  |  * DigiLocker, NAPS, SWAYAM, NPTEL  |
+|  * Gemini AI (Server-Side Only)      |  |  * Hardened Firestore Rules         |
++--------------------------------------+  +-------------------------------------+
 ```
-
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React, Motion |
-| **Backend (Vercel)** | Node.js Serverless Functions (`/api/*`) + `vercel.json` rewrites |
-| **Backend (Server)** | Express (`server.ts`) + Python 3 (`pmkvy_scraper.py`, `analytics_engine.py`) |
-| **Database & Auth** | Firebase Authentication & Cloud Firestore (`firestore.rules`) |
-| **AI** | `@google/genai` (strictly server-side via `GEMINI_API_KEY`) |
-| **Testing** | Automated Node.js test suite via `tsx` (19/19 passing) |
 
 ---
 
-## API Endpoints
+## 🔁 User Flow
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/pmkvy/live` | Live SIDH Power BI embeds, MSDE benchmarks, and beta survey analytics (`?refresh=true` supported) |
-| `GET` | `/api/pmkvy/export.csv` | Download enriched state-wise PMKVY analytics as CSV |
-| `POST` | `/api/ai/pmkvy-insights` | Grounded AI Analyst answering questions over PMKVY & survey data |
+```text
+1. Sign In (Email / Firebase Auth)
+   │ (Fresh account with 0 demo data)
+   ▼
+2. Quick Onboarding
+   │ Enter Name, College, Trade (Electrical / Mech / CS), & Hours/Week
+   ▼
+3. Measure Skills
+   ├── Take a 3-minute diagnostic quiz
+   ├── Upload Resume / Project (.pdf, .docx, .txt)
+   ├── Connect DigiLocker to auto-verify trade certificates
+   └── Self-rate existing practical experience
+   ▼
+4. View Skill-Gap Report
+   │ See Have (Green), Partial (Orange), and Missing (Red) skills
+   ▼
+5. Try What-If Simulator
+   │ Move sliders to test: "If I learn PLC, how much does my job fit jump?"
+   ▼
+6. Follow 8-Week Roadmap & Ask AI Mentor
+   │ Complete free certified modules budgeted to your weekly schedule
+   ▼
+7. Explore PMKVY 4.0 Dashboard & Apply
+   │ Check state/sector trends and apply to NAPS apprenticeships (₹15k–₹18k/mo)
+```
+
+---
+
+## 🧮 How the Score is Calculated
+
+$$\text{Fit Score} = (0.60 \times \text{Skills}) + (0.25 \times \text{Interests}) + (0.15 \times \text{Market Demand})$$
+
+* **60% Skills**: What you can actually do (Level 0 to 5).
+* **25% Interests**: Your preferred technical areas.
+* **15% Market Demand**: Real hiring trends in Indian industry.
+
+---
+
+## 🔌 Backend API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/pmkvy/live` | Live Skill India Digital Power BI embeds, MSDE stats & beta survey data |
+| `GET` | `/api/pmkvy/export.csv` | Download state-wise PMKVY analytics CSV |
+| `POST` | `/api/ai/pmkvy-insights` | Grounded AI Analyst for PMKVY & survey insights |
 | `POST` | `/api/ai/mentor` | Trilingual (`en` / `hi` / `mr`) Setu AI Career Mentor |
 
-> All AI API keys remain strictly on the server. Outbound PMKVY fetches are allowlisted to `www.skillindiadigital.gov.in` and `app.powerbi.com`.
+> Works seamlessly on **Vercel** (Serverless Functions in `/api/*`) and locally via **Express + Python 3** (`server.ts`). API keys stay strictly on the server.
 
 ---
 
-## Project Structure
+## 🛠️ Tech Stack
 
-```text
-├── api/                    # Vercel Serverless Functions (PMKVY, CSV, AI Mentor & Analyst)
-│   ├── _lib/               # Shared HTTP, PMKVY dataset/fetcher, and Gemini helpers
-│   ├── ai/                 # /api/ai/mentor & /api/ai/pmkvy-insights
-│   └── pmkvy/              # /api/pmkvy/live & /api/pmkvy/export
-├── python/                 # Python 3 scraper, analytics engine & reference AI pipeline
-├── src/
-│   ├── components/         # UI modules (student, institution, mentor, admin, pmkvy, auth, layout)
-│   ├── context/            # AppContext & theme/language/auth state
-│   ├── data/               # NSQF roles, ladders, question bank & seed profiles
-│   ├── services/           # Firebase, PMKVY, Gemini, recommendation & storage services
-│   └── tests/              # Automated test suite (19 tests)
-├── firestore.rules         # Hardened Firestore security rules
-├── server.ts               # Express full-stack server for local/container hosting
-└── vercel.json             # Vite build & API/SPA rewrite configuration
+| Component | Technology |
+|---|---|
+| **Frontend** | React 19 + TypeScript 7 |
+| **Styling** | Tailwind CSS v4 (Light & Dark Mode) |
+| **Build Tool** | Vite 8 |
+| **Icons & Motion** | Lucide React + Motion |
+| **Voice** | Web Speech API (English, Hindi, Marathi) |
+| **Backend** | Vercel Serverless Functions (`/api/*`) + Express + Python 3 |
+| **AI** | `@google/genai` (Server-side Gemini API) |
+| **Database & Auth** | Firebase Authentication & Cloud Firestore |
+| **Testing** | Node.js Test Runner (`tsx`) |
+
+---
+
+## 🧪 Automated Tests (19 / 19 Passed)
+
+Run the built-in test suite:
+```bash
+npm test
 ```
 
+* **Suite 1**: NSQF levels and skill taxonomy consistency.
+* **Suite 2**: Mathematical gap formulas, What-If simulation, and stepping-stone rules.
+* **Suite 3**: 8-week curriculum builder and hour budgeting.
+* **Suite 4**: Storage persistence across page reloads.
+* **Suite 5**: DigiLocker certificate parsing and skill verification.
+* **Suite 6**: Zero demo data leakage for new user logins.
+
 ---
 
-## Quick Start
-
-### Prerequisites
-- **Node.js 20+** and **npm**
-- *(Optional)* **Python 3.10+** for running local Python scripts via `server.ts`
-
-### Local Setup
+## ⚡ Quick Start
 
 ```bash
-# 1. Clone the repository
-git clone <your-repository-url>
+# 1. Clone repository
+git clone https://github.com/ishayadav1291-wq/skill-setu.git
 cd skill-setu
 
 # 2. Install dependencies
 npm install --legacy-peer-deps
 
-# 3. Configure environment variables
+# 3. Setup environment variables
 cp .env.example .env
 # Add your GEMINI_API_KEY inside .env (never commit .env)
 
-# 4. Run automated tests (19/19)
+# 4. Run all tests
 npm test
 
-# 5. Start full-stack dev server (http://localhost:3000)
+# 5. Start full-stack development server
 npm run dev
 ```
 
-### Useful Scripts
-
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Start development server on port `3000` |
-| `npm run build` | Build production frontend bundle to `dist/` |
-| `npm run lint` | Run TypeScript type check (`tsc --noEmit`) |
-| `npm test` | Run all 19 automated unit & integration tests |
+Open **`http://localhost:3000`** in your browser.
 
 ---
 
-## Deploy on Vercel
+## 🚀 Deploy on Vercel
 
-1. Import your GitHub repository in **Vercel** (`vercel.json` is pre-configured with Vite build + API/SPA rewrites).
-2. Add the environment variable under **Settings → Environment Variables**:
-   - **Key:** `GEMINI_API_KEY`
-   - **Value:** Your Gemini API key *(required for AI Analyst & AI Mentor)*
-3. Deploy (or **Redeploy** after saving the key).
+1. Import your GitHub repository in **Vercel** (`vercel.json` is pre-configured).
+2. Add environment variable under **Settings → Environment Variables**:
+   * **Key:** `GEMINI_API_KEY`
+   * **Value:** Your Gemini API key *(needed for AI Analyst & AI Mentor)*
+3. Click **Deploy** (or **Redeploy** after adding the key).
 
-> The PMKVY Dashboard, state/sector analytics, beta survey insights, CSV export, and Firebase features work immediately without extra server configuration.
-
----
-
-## Testing Coverage (19 / 19 Passing)
-
-- **Suite 1 — Taxonomy & NSQF Alignment:** Role metadata, skill references, ladder progression, question bank.
-- **Suite 2 — Recommendation Engine:** Gap calculation, interest fit, ranking, What-If deltas, stepping-stone triggers.
-- **Suite 3 — Learning Pathway Builder:** Hour-budgeted 8-week curriculum generation.
-- **Suite 4 — Storage & Persistence:** Profiles, assessments, certificates, mentor feedback, batches, JSON import/export.
-- **Suite 5 — DigiLocker Verification:** Verified credential ingestion and skill level elevation.
-- **Suite 6 — User Isolation:** Fresh accounts start clean with zero demo data leakage.
+> Dashboard, state/sector analytics, beta survey, CSV export, and Firebase features work immediately.
 
 ---
 
-## Standards & Privacy
+## 👥 User Roles
 
-- **NSQF Aligned** — Mapped to MSDE vocational levels 3 through 8.
-- **NCO Aligned** — Standardized Indian occupational classification codes.
-- **Security & Privacy** — Server-side secrets, strict Firestore security rules, per-user data isolation, and DPDP Act 2023–aligned workflows.
+1. **Student**: Test skills, view career ladders, try What-If sliders, follow roadmaps, and ask AI Mentor.
+2. **College TPO**: Track batch readiness, view dark-blue Skill-Gap Heatmaps, send nudges, and export CSV reports.
+3. **Industry Mentor / Recruiter**: Review verified candidates and endorse practical skills.
+4. **Admin**: Tune formula weights ($w_{\text{skill}}$, $w_{\text{interest}}$, $w_{\text{demand}}$) and monitor live traffic & database counts.
+
+---
+
+## 📄 License & Standards
+* **Standards**: Aligned with **NSQF**, **NCO Codes**, and **MSDE** guidelines.
+* **Privacy & Security**: Server-side secrets, hardened Firestore rules, isolated user data, and **DPDP Act 2023** principles.
